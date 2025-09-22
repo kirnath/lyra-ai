@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Solana light theme (rarely used; keep high contrast) */
+    --background: 210 15% 98%;
+    --foreground: 220 17% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 17% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 17% 10%;
+    --primary: 154 90% 52%; /* #14F195 */
+    --primary-foreground: 220 17% 10%;
+    --secondary: 268 100% 65%; /* #9945FF */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 45%;
+    --accent: 164 100% 50%; /* #00FFA3 */
+    --accent-foreground: 220 17% 10%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 154 90% 52%;
+    --radius: 0.5rem;
+    --chart-1: 154 90% 52%;
+    --chart-2: 268 100% 65%;
+    --chart-3: 174 86% 66%; /* cyan */
+    --chart-4: 164 100% 50%;
+    --chart-5: 200 8% 20%;
+  }
+
+  .dark {
+    /* Solana dark theme */
+    --background: 220 10% 5%; /* near black */
+    --foreground: 210 40% 98%;
+    --card: 220 10% 6.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 10% 6.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 154 90% 52%; /* #14F195 */
+    --primary-foreground: 220 10% 5%;
+    --secondary: 268 100% 65%; /* #9945FF */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 12% 12%;
+    --muted-foreground: 219 12% 65%;
+    --accent: 164 100% 50%; /* #00FFA3 */
+    --accent-foreground: 220 10% 5%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 10% 14%;
+    --input: 220 10% 14%;
+    --ring: 154 90% 52%;
+    --chart-1: 154 90% 52%;
+    --chart-2: 268 100% 65%;
+    --chart-3: 174 86% 66%;
+    --chart-4: 164 100% 50%;
+    --chart-5: 200 8% 20%;
+    --sidebar-background: 220 10% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 154 90% 52%;
+    --sidebar-primary-foreground: 220 10% 5%;
+    --sidebar-accent: 220 10% 10%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 10% 14%;
+    --sidebar-ring: 154 90% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
+
+/* Solana accent glow effects */
+.glow-brand {
+  box-shadow: 0 0 22px rgba(20, 241, 149, 0.25), 0 0 36px rgba(153, 69, 255, 0.15);
+}
+
+.border-brand-glow {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 12px rgba(20, 241, 149, 0.25);
+}
